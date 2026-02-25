@@ -9,73 +9,90 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: #12131a;
-  background-image: radial-gradient(ellipse at 50% 0%, #1c1e30 0%, #12131a 70%);
-  color: #e8e6e3;
+  background: #0a0b10;
+  background-image: radial-gradient(ellipse at 50% 0%, #14162a 0%, #0a0b10 70%);
+  color: #e6edf3;
   min-height: 100vh;
   padding: 24px 16px;
   line-height: 1.5;
 }
 
-h1 { font-size: 1.75em; text-align: center; color: #e8e6e3; letter-spacing: .02em; margin-bottom: 3px; font-weight: 700; }
+h1 { font-size: 1.75em; text-align: center; color: #f0f6fc; letter-spacing: .02em; margin-bottom: 3px; font-weight: 700; }
 h1 em { font-style: normal; color: #c9952c; }
-.subtitle { text-align: center; color: #5e5b68; font-size: .88em; margin-bottom: 20px; letter-spacing: .015em; }
+.subtitle { text-align: center; color: #c9d1d9; font-size: .88em; margin-bottom: 20px; letter-spacing: .015em; }
 .container { max-width: 880px; margin: 0 auto; }
 
+.srow { display: flex; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
+.sg { display: flex; align-items: center; gap: 6px; }
+.sg label { font-size: .82em; color: #c9d1d9; white-space: nowrap; font-weight: 600; }
+.bg { display: flex; gap: 2px; }
+.bg button {
+  padding: 5px 12px; border: 1px solid #30363d; background: #161b22; color: #e6edf3;
+  cursor: pointer; font-size: .82em; border-radius: 4px; font-family: inherit; transition: all .15s;
+}
+.bg button.act { background: #2a2520; border-color: #c9952c; color: #dbb84a; font-weight: 700; }
+.bg button:hover:not(.act) { background: #21262d; }
+
 .panel {
-  background: #1c1e2e;
-  border: 1px solid #282b42;
+  background: #161b22;
+  border: 1px solid #30363d;
   border-radius: 12px;
   padding: 18px;
   margin-bottom: 12px;
-  box-shadow: 0 2px 12px rgba(0,0,0,.3);
+  box-shadow: 0 2px 12px rgba(0,0,0,.4);
 }
 .panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
-.panel-title { font-size: .8em; font-weight: 600; color: #6e6b7a; text-transform: uppercase; letter-spacing: .1em; }
+.panel-title { font-size: .8em; font-weight: 600; color: #c9d1d9; text-transform: uppercase; letter-spacing: .1em; }
 
 .mode-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
 .mode-tab {
-  padding: 9px 18px; border: 1px solid #282b42; background: #1c1e2e; color: #7a7888;
+  padding: 9px 18px; border: 1px solid #30363d; background: #161b22; color: #c9d1d9;
   cursor: pointer; border-radius: 8px; font-size: .88em; font-weight: 600; font-family: inherit; transition: all .2s;
 }
-.mode-tab:hover { border-color: #44476a; color: #b5b3b8; }
+.mode-tab:hover { border-color: #484f58; color: #f0f6fc; }
 .mode-tab.active {
-  border-color: #c9952c; background: linear-gradient(180deg, #262440 0%, #1c1e2e 100%);
+  border-color: #c9952c; background: linear-gradient(180deg, #1e1c30 0%, #161b22 100%);
   color: #dbb84a; box-shadow: 0 0 14px rgba(201,149,44,.12);
 }
 
 .btn {
   display: inline-flex; align-items: center; gap: 5px; padding: 8px 16px;
-  border: 1px solid #282b42; border-radius: 8px; background: #1c1e2e; color: #b5b3b8;
+  border: 1px solid #30363d; border-radius: 8px; background: #161b22; color: #e6edf3;
   font-size: .88em; cursor: pointer; transition: all .2s; font-family: inherit;
 }
-.btn:hover { border-color: #44476a; color: #e8e6e3; }
+.btn:hover { border-color: #484f58; color: #f0f6fc; }
 .btn:disabled { opacity: .28; cursor: default; pointer-events: none; }
 .btn-sm { padding: 5px 12px; font-size: .82em; }
 .btn-primary {
   background: linear-gradient(180deg, #c9952c 0%, #a67a20 100%);
-  border-color: #b8882a; color: #12131a; font-weight: 700;
+  border-color: #b8882a; color: #0a0b10; font-weight: 700;
 }
 .btn-primary:hover { background: linear-gradient(180deg, #daa83a 0%, #b8882a 100%); }
 .btn-danger { border-color: #c53030; color: #d14040; }
 .btn-danger:hover { background: #c53030; color: #fff; }
 
-.player-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.player-row {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;
+  padding: 10px 12px; background: #161b22; border-radius: 8px; border-left: 3px solid transparent;
+  cursor: pointer; transition: all .12s;
+}
+.player-row:hover { background: #1c2333; }
+.player-row.active { background: #1c2333; }
 .btn-clear-row {
-  width: 26px; height: 26px; border-radius: 50%; border: 1px solid #353856; background: transparent;
-  color: #5e5b68; font-size: .82em; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%; border: 1px solid #30363d; background: transparent;
+  color: #c9d1d9; font-size: .82em; cursor: pointer; display: flex; align-items: center; justify-content: center;
   transition: all .2s; padding: 0; font-family: inherit; line-height: 1;
 }
 .btn-clear-row:hover { border-color: #c53030; color: #d14040; background: rgba(197,48,48,.1); }
-.player-label { min-width: 72px; font-size: .95em; font-weight: 700; }
+.player-label { min-width: 72px; font-size: .95em; font-weight: 700; color: #e6edf3; }
 .card-slots { display: flex; gap: 5px; }
 
 .card-slot {
-  width: 46px; height: 64px; border: 2px dashed #353856; border-radius: 7px;
+  width: 46px; height: 64px; border: 2px dashed #30363d; border-radius: 7px;
   display: flex; align-items: center; justify-content: center; flex-direction: column;
-  cursor: pointer; transition: all .2s; background: rgba(255,255,255,.02); color: #4a4860;
+  cursor: pointer; transition: all .2s; background: transparent; color: #c9d1d9;
 }
-.card-slot:hover { border-color: #55587a; }
+.card-slot:hover { border-color: #484f58; }
 .card-slot.active { border-color: #c9952c; box-shadow: 0 0 12px rgba(201,149,44,.3); border-style: solid; }
 .card-slot.filled {
   background: #f5f1ea; border: 2px solid #c5bfb0; border-style: solid;
@@ -89,40 +106,40 @@ h1 em { font-style: normal; color: #c9952c; }
 .ttt-wrap { display: flex; justify-content: center; }
 .ttt-grid {
   display: grid; grid-template-columns: repeat(3, 90px); gap: 7px;
-  padding: 14px; background: #161828; border-radius: 12px; border: 1px solid #222440;
+  padding: 14px; background: #0d1117; border-radius: 12px; border: 1px solid #21262d;
 }
 .ttt-cell {
-  width: 90px; height: 90px; border: 2px dashed #353856; border-radius: 9px;
+  width: 90px; height: 90px; border: 2px dashed #30363d; border-radius: 9px;
   display: flex; align-items: center; justify-content: center; flex-direction: column;
   cursor: pointer; transition: all .2s; position: relative; background: rgba(255,255,255,.015);
 }
-.ttt-cell:hover { border-color: #55587a; background: rgba(255,255,255,.035); }
+.ttt-cell:hover { border-color: #484f58; background: rgba(255,255,255,.035); }
 .ttt-cell.active { border-color: #c9952c; box-shadow: 0 0 14px rgba(201,149,44,.3); border-style: solid; }
 .ttt-cell.filled {
   background: #f5f1ea; border: 2px solid #c5bfb0; border-style: solid;
   box-shadow: 0 2px 8px rgba(0,0,0,.25);
 }
-.ttt-cell .street-label { font-size: .72em; color: #4a4860; position: absolute; top: 4px; right: 7px; font-weight: 700; letter-spacing: .03em; }
+.ttt-cell .street-label { font-size: .72em; color: #8b949e; position: absolute; top: 4px; right: 7px; font-weight: 700; letter-spacing: .03em; }
 .ttt-cell.filled .street-label { color: #a09888; }
 .ttt-cell.filled .card-rank { font-size: 1.55em; font-weight: 800; font-family: Georgia, 'Times New Roman', serif; line-height: 1; }
 .ttt-cell.filled .card-suit { font-size: 1.4em; line-height: 1; }
-.ttt-cell .cell-empty { font-size: 1.4em; color: #353856; }
+.ttt-cell .cell-empty { font-size: 1.4em; color: #c9d1d9; }
 
 .variant-tabs { display: flex; gap: 6px; margin-bottom: 10px; justify-content: center; }
 .variant-tab {
-  padding: 7px 16px; border: 1px solid #282b42; background: #1c1e2e; color: #7a7888;
+  padding: 7px 16px; border: 1px solid #30363d; background: #161b22; color: #c9d1d9;
   cursor: pointer; border-radius: 8px; font-size: .82em; font-weight: 600; font-family: inherit; transition: all .2s;
 }
-.variant-tab:hover { border-color: #44476a; color: #b5b3b8; }
+.variant-tab:hover { border-color: #484f58; color: #f0f6fc; }
 .variant-tab.active {
-  border-color: #c9952c; background: linear-gradient(180deg, #262440 0%, #1c1e2e 100%);
+  border-color: #c9952c; background: linear-gradient(180deg, #1e1c30 0%, #161b22 100%);
   color: #dbb84a; box-shadow: 0 0 14px rgba(201,149,44,.12);
 }
 
-.fr-layout { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; background: #161828; border-radius: 12px; border: 1px solid #222440; }
+.fr-layout { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; background: #0d1117; border-radius: 12px; border: 1px solid #21262d; }
 .fr-boards { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
 .fr-section { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.fr-label { font-size: .72em; font-weight: 700; color: #5e5b68; text-transform: uppercase; letter-spacing: .1em; }
+.fr-label { font-size: .72em; font-weight: 700; color: #c9d1d9; text-transform: uppercase; letter-spacing: .1em; }
 .fr-cards { display: flex; gap: 7px; align-items: center; }
 .fr-gap { width: 12px; }
 
@@ -131,7 +148,7 @@ h1 em { font-style: normal; color: #c9952c; }
   aspect-ratio: .72; border-radius: 5px; display: flex; align-items: center; justify-content: center;
   flex-direction: column; cursor: pointer; transition: all .15s;
   font-family: Georgia, 'Times New Roman', serif;
-  background: #f5f1ea; border: 1.5px solid #d5cfbf; font-size: .92em; line-height: 1.15;
+  background: #f0f0f0; border: 1.5px solid #bbb; font-size: .92em; line-height: 1.15;
   box-shadow: 0 1px 3px rgba(0,0,0,.15);
 }
 .picker-card:hover:not(.used) { border-color: #c9952c; transform: scale(1.1); z-index: 1; box-shadow: 0 3px 14px rgba(201,149,44,.25); }
@@ -140,61 +157,63 @@ h1 em { font-style: normal; color: #c9952c; }
 .picker-card .p-suit { font-size: 1.2em; }
 
 .range-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-.range-row label { min-width: 85px; font-size: .92em; font-weight: 600; color: #7a7888; }
+.range-row label { min-width: 85px; font-size: .92em; font-weight: 600; color: #a8a5b4; }
 .range-row input {
-  flex: 1; min-width: 160px; padding: 9px 12px; background: #12131a;
-  border: 1px solid #282b42; border-radius: 7px; color: #e8e6e3;
+  flex: 1; min-width: 160px; padding: 9px 12px; background: #0d1117;
+  border: 1px solid #30363d; border-radius: 7px; color: #e6edf3;
   font-family: 'Courier New', monospace; font-size: .92em;
 }
 .range-row input:focus { outline: none; border-color: #c9952c; box-shadow: 0 0 8px rgba(201,149,44,.18); }
-.range-help { font-size: .78em; color: #4a4860; margin-top: 6px; line-height: 1.6; }
+.range-help { font-size: .78em; color: #8b949e; margin-top: 6px; line-height: 1.6; }
 
 .text-input-area { display: none; margin-top: 12px; }
 .text-input-area.visible { display: block; }
 .text-input-area .text-row { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
-.text-input-area .text-row label { min-width: 70px; font-size: .88em; color: #7a7888; }
+.text-input-area .text-row label { min-width: 70px; font-size: .88em; color: #a8a5b4; }
 .text-input-area .text-row input {
-  flex: 1; min-width: 160px; padding: 9px 12px; background: #12131a;
-  border: 1px solid #282b42; border-radius: 7px; color: #e8e6e3;
+  flex: 1; min-width: 160px; padding: 9px 12px; background: #0d1117;
+  border: 1px solid #30363d; border-radius: 7px; color: #e6edf3;
   font-family: 'Courier New', monospace; font-size: .92em;
 }
 
 .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .sim-select {
-  padding: 8px 12px; background: #12131a; border: 1px solid #282b42;
-  border-radius: 8px; color: #b5b3b8; font-size: .88em; font-family: inherit;
+  padding: 8px 12px; background: #0d1117; border: 1px solid #30363d;
+  border-radius: 8px; color: #e6edf3; font-size: .88em; font-family: inherit;
 }
 .sim-select:focus { outline: none; border-color: #c9952c; }
 
 .progress-wrap { margin-top: 12px; display: none; }
 .progress-wrap.visible { display: block; }
-.pbar-outer { width: 100%; height: 4px; background: #1a1c30; border-radius: 2px; overflow: hidden; }
+.pbar-outer { width: 100%; height: 4px; background: #21262d; border-radius: 2px; overflow: hidden; }
 .pbar-inner { height: 100%; background: linear-gradient(90deg, #a07a28, #dbb84a); width: 0%; transition: width .2s; }
-.pbar-text { font-size: .84em; color: #5e5b68; margin-top: 5px; }
+.pbar-text { font-size: .84em; color: #c9d1d9; margin-top: 5px; }
 
 table.results { width: 100%; border-collapse: collapse; font-size: .95em; }
 table.results th {
-  text-align: center; padding: 10px 12px; border-bottom: 1px solid #282b42;
-  color: #5e5b68; font-weight: 600; font-size: .78em; text-transform: uppercase; letter-spacing: .08em;
+  text-align: center; padding: 10px 12px; border-bottom: 1px solid #30363d;
+  color: #c9d1d9; font-weight: 600; font-size: .78em; text-transform: uppercase; letter-spacing: .08em;
 }
-table.results td { text-align: center; padding: 11px 12px; border-bottom: 1px solid #1a1c30; }
+table.results td { text-align: center; padding: 11px 12px; border-bottom: 1px solid #21262d; color: #e6edf3; }
 table.results td:first-child { text-align: left; font-weight: 700; }
 table.results tr:last-child td { border-bottom: none; }
 table.results td b { color: #dbb84a; font-size: 1.05em; }
-.results-info { font-size: .84em; color: #4a4860; margin-top: 10px; }
+.results-info { font-size: .84em; color: #8b949e; margin-top: 10px; }
 .err { color: #d14040; font-size: .9em; min-height: 1.2em; margin-bottom: 6px; }
 
 table.sweep { width: 100%; border-collapse: collapse; font-size: .88em; }
 table.sweep th {
-  text-align: center; padding: 8px; border-bottom: 1px solid #282b42;
-  color: #5e5b68; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .75em;
+  text-align: center; padding: 8px; border-bottom: 1px solid #30363d;
+  color: #c9d1d9; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .75em;
 }
-table.sweep td { text-align: center; padding: 8px; border-bottom: 1px solid #1a1c30; font-family: Georgia, 'Times New Roman', serif; }
+table.sweep td { text-align: center; padding: 8px; border-bottom: 1px solid #21262d; font-family: Georgia, 'Times New Roman', serif; color: #e6edf3; }
 table.sweep td:nth-child(2) { text-align: left; }
 table.sweep td b { color: #dbb84a; }
 
 @media (max-width: 600px) {
   body { padding: 12px 8px; }
+  .srow { gap: 10px; }
+  .bg button { padding: 4px 8px; font-size: .78em; }
   .ttt-grid { grid-template-columns: repeat(3, 74px); gap: 5px; padding: 10px; }
   .ttt-cell { width: 74px; height: 74px; }
   .card-slot { width: 40px; height: 55px; }
@@ -212,20 +231,17 @@ table.sweep td b { color: #dbb84a; }
   <p class="subtitle" id="subtitle">5–8 Hole Cards &bull; 22 Sub-Boards &bull; High / Low / Stud</p>
   <div class="variant-tabs" id="variant-tabs"></div>
   <div class="mode-tabs" id="mode-tabs"></div>
+  <div id="settings-row" class="srow">
+    <div class="sg"><label>Players</label><div class="bg" id="bg-players"></div></div>
+    <div class="sg"><label>Cards</label><div class="bg" id="bg-cards">
+      <button data-v="5" class="act">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button>
+    </div></div>
+    <div class="sg"><label>Trials</label><div class="bg" id="bg-trials">
+      <button data-v="10000">10K</button><button data-v="25000">25K</button><button data-v="50000" class="act">50K</button><button data-v="100000">100K</button><button data-v="200000">200K</button>
+    </div></div>
+    <button class="btn btn-sm" id="btn-deal-hole">Deal Hole</button>
+  </div>
   <div class="panel" id="players-panel">
-    <div class="panel-header">
-      <span class="panel-title">Players</span>
-      <div id="player-btns" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <label style="font-size:.82em;color:#6e6b7a;font-weight:600">Cards:</label>
-        <select class="sim-select" id="hole-count" style="padding:5px 8px">
-          <option value="5" selected>5 (Pre)</option><option value="6">6 (Flop)</option>
-          <option value="7">7 (Turn)</option><option value="8">8 (River)</option>
-        </select>
-        <button class="btn btn-sm" id="btn-deal-hole">Deal Hole</button>
-        <button class="btn btn-sm" id="btn-remove-player">- Remove</button>
-        <button class="btn btn-sm" id="btn-add-player">+ Add</button>
-      </div>
-    </div>
     <div id="players-area"></div>
   </div>
   <div class="panel" id="range-panel" style="display:none">
@@ -257,11 +273,6 @@ table.sweep td b { color: #dbb84a; }
     <div class="err" id="err"></div>
     <div class="controls">
       <button class="btn btn-primary" id="btn-run" disabled>Run</button>
-      <select class="sim-select" id="sim-count">
-        <option value="10000">10K</option><option value="25000">25K</option>
-        <option value="50000" selected>50K</option><option value="100000">100K</option>
-        <option value="200000">200K</option>
-      </select>
       <button class="btn" id="btn-deal">Deal Remaining</button>
       <button class="btn btn-danger" id="btn-clear">Clear All</button>
     </div>
@@ -282,7 +293,7 @@ table.sweep td b { color: #dbb84a; }
 // ── Constants ──
 const RANKS_STR='23456789TJQKA', SUITS_STR='shdc';
 const RANK_CHARS=RANKS_STR.split(''), SUIT_SYM=['\u2660','\u2665','\u2666','\u2663'];
-const PICKER_ORDER=[12,0,1,2,3,4,5,6,7,8,9,11,10]; // A 2 3 4 5 6 7 8 9 T J K Q
+const PICKER_ORDER=[12,0,1,2,3,4,5,6,7,8,9,10,11]; // A 2 3 4 5 6 7 8 9 T J Q K
 const VARIANTS={
   contactTracing:{
     name:'Contact Tracing', boardSize:9,
@@ -423,18 +434,46 @@ function renderModeTabs(){
   });
 }
 
+function renderSettingsRow(){
+  const row=document.getElementById('settings-row');
+  // Players button group
+  const bgP=document.getElementById('bg-players');
+  const mp=maxPlayersForHole(S.holeCards);
+  bgP.innerHTML='';
+  for(let i=2;i<=mp;i++){
+    const b=document.createElement('button');
+    b.dataset.v=i;b.textContent=i;
+    if(i===S.numPlayers) b.className='act';
+    b.addEventListener('click',()=>{
+      if(i>S.numPlayers){while(S.numPlayers<i){S.players[S.numPlayers]=Array(S.holeCards).fill(null);S.numPlayers++;}}
+      else{while(S.numPlayers>i){S.players[S.numPlayers-1]=Array(S.holeCards).fill(null);S.numPlayers--;}}
+      S.activeSlot=null;S.results=null;render();
+    });
+    bgP.appendChild(b);
+  }
+  // Cards button group sync
+  document.getElementById('bg-cards').querySelectorAll('button').forEach(b=>{
+    b.classList.toggle('act',+b.dataset.v===S.holeCards);
+  });
+  // Show/hide settings row based on mode
+  row.style.display=(S.mode<=1)?'':'none';
+  document.getElementById('btn-deal-hole').style.display=(S.mode<=1)?'':'none';
+}
+
 function renderPlayers(){
   const panel=document.getElementById('players-panel');
   const area=document.getElementById('players-area');
-  const btns=document.getElementById('player-btns');
-  if(S.mode===0){
-    panel.style.display='';btns.style.display='';
-    document.getElementById('hole-count').value=S.holeCards;
-    document.getElementById('btn-add-player').disabled=S.numPlayers>=maxPlayersForHole(S.holeCards);
-    document.getElementById('btn-remove-player').disabled=S.numPlayers<=2;
+  const activeP=S.activeSlot&&S.activeSlot.type==='player'?S.activeSlot.pi:-1;
+  if(S.mode===0||S.mode===1){
+    panel.style.display='';
+    const maxP=S.mode===0?S.numPlayers:1;
+    const labels=S.mode===0?null:['Hero'];
     let html='';
-    for(let p=0;p<S.numPlayers;p++){
-      html+='<div class="player-row"><div class="player-label" style="color:'+PCOL[p]+'">Player '+(p+1)+'</div><div class="card-slots">';
+    for(let p=0;p<maxP;p++){
+      const rowAct=activeP===p;
+      const lbl=labels?labels[p]:'Player '+(p+1);
+      html+='<div class="player-row'+(rowAct?' active':'')+'" data-p="'+p+'" style="border-left-color:'+(rowAct?PCOL[p]:'transparent')+'">';
+      html+='<div class="player-label" style="color:'+PCOL[p]+'">'+lbl+'</div><div class="card-slots">';
       for(let c=0;c<S.holeCards;c++){
         const card=S.players[p][c];
         const isAct=S.activeSlot&&S.activeSlot.type==='player'&&S.activeSlot.pi===p&&S.activeSlot.ci===c;
@@ -446,44 +485,32 @@ function renderPlayers(){
           html+='<div class="card-slot'+(isAct?' active':'')+'" data-t="player" data-p="'+p+'" data-c="'+c+'"><span style="font-size:1.1em">+</span></div>';
         }
       }
-      html+='</div><button class="btn-clear-row" data-p="'+p+'" title="Clear player '+(p+1)+'">&times;</button></div>';
+      html+='</div>';
+      if(S.players[p].some(c=>c!==null)) html+='<button class="btn-clear-row" data-p="'+p+'" title="Clear '+lbl+'">&times;</button>';
+      html+='</div>';
     }
     area.innerHTML=html;
-    area.querySelectorAll('.card-slot').forEach(el=>{
-      el.addEventListener('click',()=>{
-        const p=+el.dataset.p, c=+el.dataset.c, card=S.players[p][c];
-        if(card!==null){S.players[p][c]=null;S.results=null;render();return;}
-        S.activeSlot={type:'player',pi:p,ci:c};render();
+    // Row click — select first empty slot for that player
+    area.querySelectorAll('.player-row').forEach(el=>{
+      el.addEventListener('click',e=>{
+        if(e.target.closest('.btn-clear-row')||e.target.closest('.card-slot.filled')) return;
+        const p=+el.dataset.p;
+        let ci=-1;
+        for(let c=0;c<S.holeCards;c++) if(S.players[p][c]===null){ci=c;break;}
+        if(ci<0) ci=0; // all filled, select first
+        S.activeSlot={type:'player',pi:p,ci:ci};render();
+      });
+    });
+    // Filled card click — remove card
+    area.querySelectorAll('.card-slot.filled').forEach(el=>{
+      el.addEventListener('click',e=>{
+        e.stopPropagation();
+        const p=+el.dataset.p, c=+el.dataset.c;
+        S.players[p][c]=null;S.results=null;render();
       });
     });
     area.querySelectorAll('.btn-clear-row').forEach(el=>{
-      el.addEventListener('click',()=>{clearPlayer(+el.dataset.p);});
-    });
-  } else if(S.mode===1){
-    panel.style.display='';btns.style.display='none';
-    let html='<div class="player-row"><div class="player-label" style="color:'+PCOL[0]+'">Hero</div><div class="card-slots">';
-    for(let c=0;c<S.holeCards;c++){
-      const card=S.players[0][c];
-      const isAct=S.activeSlot&&S.activeSlot.type==='player'&&S.activeSlot.pi===0&&S.activeSlot.ci===c;
-      if(card!==null){
-        const rc=isRed(card)?'suit-red':'suit-black';
-        html+='<div class="card-slot filled '+rc+(isAct?' active':'')+'" data-t="player" data-p="0" data-c="'+c+'">';
-        html+='<span class="card-rank">'+cardRankChar(card)+'</span><span class="card-suit">'+cardSuitSym(card)+'</span></div>';
-      } else {
-        html+='<div class="card-slot'+(isAct?' active':'')+'" data-t="player" data-p="0" data-c="'+c+'"><span style="font-size:1.1em">+</span></div>';
-      }
-    }
-    html+='</div><button class="btn-clear-row" data-p="0" title="Clear hero">&times;</button></div>';
-    area.innerHTML=html;
-    area.querySelectorAll('.card-slot').forEach(el=>{
-      el.addEventListener('click',()=>{
-        const c=+el.dataset.c, card=S.players[0][c];
-        if(card!==null){S.players[0][c]=null;S.results=null;render();return;}
-        S.activeSlot={type:'player',pi:0,ci:c};render();
-      });
-    });
-    area.querySelectorAll('.btn-clear-row').forEach(el=>{
-      el.addEventListener('click',()=>{clearPlayer(0);});
+      el.addEventListener('click',e=>{e.stopPropagation();clearPlayer(+el.dataset.p);});
     });
   } else {
     panel.style.display='none';
@@ -660,7 +687,7 @@ function renderResults(){
 }
 
 function render(){
-  renderVariantTabs();renderModeTabs();renderPlayers();renderRange();renderBoard();renderPicker();renderResults();updateRunBtn();
+  renderVariantTabs();renderModeTabs();renderSettingsRow();renderPlayers();renderRange();renderBoard();renderPicker();renderResults();updateRunBtn();
 }
 
 function updateRunBtn(){
@@ -782,8 +809,7 @@ function clearAll(){
   document.getElementById('err').textContent='';render();
 }
 
-function addPlayer(){if(S.numPlayers>=maxPlayersForHole(S.holeCards))return;S.players[S.numPlayers]=Array(S.holeCards).fill(null);S.numPlayers++;S.results=null;render();}
-function removePlayer(){if(S.numPlayers<=2)return;S.players[S.numPlayers-1]=Array(S.holeCards).fill(null);S.numPlayers--;S.activeSlot=null;S.results=null;render();}
+
 
 function clearPlayer(p){S.players[p].fill(null);S.activeSlot=null;S.results=null;render();}
 function clearBoard(){S.board.fill(null);S.activeSlot=null;S.results=null;render();}
@@ -811,7 +837,8 @@ let worker=null;
 function startSim(){
   if(S.running) return;
   const err=document.getElementById('err');err.textContent='';
-  const nT=+document.getElementById('sim-count').value;
+  const actTrialBtn=document.querySelector('#bg-trials button.act');
+  const nT=actTrialBtn?+actTrialBtn.dataset.v:50000;
   const kb=S.board.map(c=>c===null?-1:c);
 
   const hc=S.holeCards;
@@ -886,11 +913,23 @@ document.addEventListener('keydown',e=>{
 });
 
 // ── Event Bindings ──
-document.getElementById('btn-add-player').addEventListener('click',addPlayer);
-document.getElementById('btn-remove-player').addEventListener('click',removePlayer);
+// Cards button group
+document.getElementById('bg-cards').querySelectorAll('button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.getElementById('bg-cards').querySelectorAll('button').forEach(x=>x.classList.remove('act'));
+    b.classList.add('act');
+    setHoleCards(+b.dataset.v);
+  });
+});
+// Trials button group
+document.getElementById('bg-trials').querySelectorAll('button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.getElementById('bg-trials').querySelectorAll('button').forEach(x=>x.classList.remove('act'));
+    b.classList.add('act');
+  });
+});
 document.getElementById('btn-deal').addEventListener('click',dealRemaining);
 document.getElementById('btn-clear').addEventListener('click',clearAll);
-document.getElementById('hole-count').addEventListener('change',e=>setHoleCards(+e.target.value));
 document.getElementById('btn-deal-hole').addEventListener('click',dealRandomHole);
 document.getElementById('btn-deal-flop').addEventListener('click',()=>dealRandomBoard(VARIANTS[S.variant].flopPos));
 document.getElementById('btn-deal-turn').addEventListener('click',()=>dealRandomBoard(VARIANTS[S.variant].turnPos));
@@ -936,11 +975,8 @@ render();
 
 // ===== WEB WORKER CODE =====
 const WORKER_CODE=`'use strict';
-// --- PRNG (xorshift128+) ---
-var s0=0x12345678,s1=0x9ABCDEF0;
-function seed(a,b){s0=a|0||1;s1=b|0||2;}
-function rand(){var a=s0,b=s1;s0=b;a^=a<<23;a^=a>>>17;a^=b;a^=b>>>26;s1=a;return(a+b)>>>0;}
-function randInt(n){return rand()%n;}
+// --- PRNG ---
+function randInt(n){return(Math.random()*n)|0;}
 
 // --- Rank lookup table (5-card evaluator) ---
 var MULT=371294;
@@ -1096,7 +1132,7 @@ function sampleHand(pattern,used52){
 
 // --- Core simulation for 2+ players with known hands ---
 function simEquity(hands,numPlayers,numTrials,knownBoard,holeCards,variant){
-  seed(Date.now()^0xDEAD,(Date.now()>>>4)^0xBEEF);
+
   var boardSize=knownBoard.length;
   var maxD=8-holeCards,avail=52-numPlayers*holeCards-boardSize,totalDraws=0;
   for(var st=0;st<maxD;st++){var dd=Math.min(1,Math.floor(avail/numPlayers));if(dd<=0)break;totalDraws+=dd;avail-=dd*numPlayers;}
@@ -1174,7 +1210,7 @@ function simEquity(hands,numPlayers,numTrials,knownBoard,holeCards,variant){
 
 // --- Hero vs Range / RvR simulation ---
 function simRange(mode,heroHandFixed,heroPattern,villainPattern,numTrials,knownBoard,holeCards,variant){
-  seed(Date.now()^0xDEAD,(Date.now()>>>4)^0xBEEF);
+
   var numPlayers=2;
   var boardSize=knownBoard.length;
   var maxD=8-holeCards,avail2=52-numPlayers*holeCards-boardSize,totalDraws=0;
@@ -1250,7 +1286,7 @@ function simRange(mode,heroHandFixed,heroPattern,villainPattern,numTrials,knownB
 
 // --- Sweep simulation ---
 function simSweep(villainPattern,numTrials,knownBoard,holeCards,variant){
-  seed(Date.now()^0xDEAD,(Date.now()>>>4)^0xBEEF);
+
   var numPlayers=2;
   var boardSize=knownBoard.length;
   var maxD=8-holeCards,avail2=52-numPlayers*holeCards-boardSize,totalDraws=0;
